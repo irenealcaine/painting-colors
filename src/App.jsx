@@ -1,0 +1,50 @@
+import { Box, Container, Button, Stack } from "@mui/material"
+import Navbar from "./components/Navbar.jsx"
+import UploadZone from "./components/UploadZone.jsx"
+import Controls from "./components/Controls.jsx"
+import ImageCanvas from "./components/ImageCanvas.jsx"
+import Legend from "./components/Legend.jsx"
+import Footer from "./components/Footer.jsx"
+import { useImageProcessing } from "./hooks/useImageProcessing.js"
+import { downloadPNG } from "./utils/grid.js"
+import "./App.css"
+
+function App() {
+  const { image, columns, colors, result, loadImage, reset, setColumns, setColors } = useImageProcessing()
+
+  return (
+    <Box className="app">
+      <Navbar />
+      <Container component="main" maxWidth="lg" className="app-main">
+        {!image ? (
+          <UploadZone onImage={loadImage} />
+        ) : (
+          <>
+            <Controls
+              columns={columns}
+              colors={colors}
+              onColumnsChange={setColumns}
+              onColorsChange={setColors}
+              onChangeImage={reset}
+            />
+
+            <Box className="workspace">
+              <Box className="workspace-canvas">
+                <ImageCanvas result={result} />
+                <Stack direction="row" spacing={1} className="workspace-actions">
+                  <Button variant="contained" disabled={!result} onClick={() => downloadPNG(result)}>
+                    Descargar plantilla
+                  </Button>
+                </Stack>
+              </Box>
+              <Legend palette={result?.palette} />
+            </Box>
+          </>
+        )}
+      </Container>
+      <Footer />
+    </Box>
+  )
+}
+
+export default App

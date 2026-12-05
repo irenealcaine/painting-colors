@@ -1,0 +1,27 @@
+{
+  "name": "Painting Colors",
+  "short_name": "Painting Colors",
+  "description": "Convierte cualquier imagen en una lámina de pintar por números lista para imprimir.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14151c",
+  "theme_color": "#14151c",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

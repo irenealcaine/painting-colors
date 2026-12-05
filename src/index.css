@@ -1,0 +1,8 @@
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--color-bg);
+  margin: 0;
+}

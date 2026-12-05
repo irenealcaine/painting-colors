@@ -1,0 +1,15 @@
+.image-canvas {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.image-canvas__element {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+}
