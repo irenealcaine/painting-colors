@@ -1,3 +1,12 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
 .upload-zone {
   display: flex;
   flex-direction: column;
@@ -9,13 +18,18 @@
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-card);
-  text-align: center;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .upload-zone:hover {
   border-color: var(--color-primary);
+}
+
+.upload-zone:focus-visible {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .upload-zone--dragging {
@@ -31,6 +45,7 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   max-width: 560px;
+  margin: 0 auto;
 }
 
 .upload-subtitle {

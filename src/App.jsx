@@ -14,8 +14,11 @@ function App({ mode, onToggleTheme }) {
 
   return (
     <Box className="app">
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
       <Navbar mode={mode} onToggleTheme={onToggleTheme} />
-      <Container component="main" maxWidth="lg" className="app-main">
+      <Container component="main" id="contenido" tabIndex={-1} maxWidth="lg" className="app-main">
         {!image ? (
           <UploadZone onImage={loadImage} />
         ) : (

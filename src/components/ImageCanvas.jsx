@@ -15,7 +15,7 @@ function ImageCanvas({ result }) {
 
   return (
     <div className="image-canvas">
-      <canvas ref={canvasRef} className="image-canvas__element" />
+      <canvas ref={canvasRef} className="image-canvas__element" role="img" aria-label="Vista previa de la lámina de pintar por números generada" />
     </div>
   )
 }

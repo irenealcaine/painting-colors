@@ -12,10 +12,10 @@ function Footer() {
           <Link href="mailto:irenealcainealvarez@gmail.com" underline="hover">
             Email
           </Link>
-          <Link href="https://www.linkedin.com/in/irenealcaine/" target="_blank" rel="noreferrer" underline="hover">
+          <Link href="https://www.linkedin.com/in/irenealcaine/" target="_blank" rel="noreferrer" underline="hover" aria-label="LinkedIn (se abre en una pestaña nueva)">
             LinkedIn
           </Link>
-          <Link href="https://github.com/irenealcaine" target="_blank" rel="noreferrer" underline="hover">
+          <Link href="https://github.com/irenealcaine" target="_blank" rel="noreferrer" underline="hover" aria-label="GitHub (se abre en una pestaña nueva)">
             GitHub
           </Link>
         </Box>
