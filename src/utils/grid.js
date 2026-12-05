@@ -105,18 +105,20 @@ function getLegendColumns(width) {
 }
 
 function getLegendHeight(count, width) {
-  const columns = getLegendColumns(width)
+  const columns = getLegendColumns(width / 2)
   const rows = Math.ceil(count / columns)
   const itemHeight = LEGEND_SWATCH + 6 + LEGEND_LABEL_SIZE
   return LEGEND_PADDING + LEGEND_TITLE_HEIGHT + rows * itemHeight + (rows - 1) * LEGEND_GAP + LEGEND_PADDING
 }
 
 function drawLegend(context, palette, width, startY) {
-  const columns = getLegendColumns(width)
+  const legendWidth = width / 2
+  const offsetX = (width - legendWidth) / 2
+  const columns = getLegendColumns(legendWidth)
   const itemHeight = LEGEND_SWATCH + 6 + LEGEND_LABEL_SIZE
   const itemWidth = LEGEND_SWATCH + LEGEND_GAP
 
-  let x = LEGEND_PADDING
+  let x = offsetX + LEGEND_PADDING
   let y = startY + LEGEND_PADDING
 
   context.fillStyle = "#000000"
