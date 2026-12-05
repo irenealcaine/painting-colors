@@ -1,11 +1,14 @@
-import { Box, Button, Slider, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material"
+import { Box, Button, Slider, Typography } from "@mui/material"
+import ShapePreview from "./ShapePreview.jsx"
 import "./Controls.css"
 
-function Controls({ shape, columns, colors, onShapeChange, onColumnsChange, onColorsChange, onChangeImage }) {
-  const handleShape = (_, value) => {
-    if (value) onShapeChange(value)
-  }
+const SHAPES = [
+  { value: "square", label: "Cuadrícula" },
+  { value: "hexagon", label: "Hexágonos" },
+  { value: "diamond", label: "Rombos" },
+]
 
+function Controls({ shape, columns, colors, onShapeChange, onColumnsChange, onColorsChange, onChangeImage }) {
   return (
     <Box component="section" className="controls">
       <Box className="controls-header">
@@ -21,11 +24,20 @@ function Controls({ shape, columns, colors, onShapeChange, onColumnsChange, onCo
         <Typography variant="body2" className="control-label">
           Forma de las celdas
         </Typography>
-        <ToggleButtonGroup value={shape} exclusive size="small" fullWidth onChange={handleShape} aria-label="Forma de las celdas">
-          <ToggleButton value="square">Cuadrícula</ToggleButton>
-          <ToggleButton value="hexagon">Hexágonos</ToggleButton>
-          <ToggleButton value="diamond">Rombos</ToggleButton>
-        </ToggleButtonGroup>
+        <Box className="shape-cards">
+          {SHAPES.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              className={`shape-card${shape === value ? " shape-card--active" : ""}`}
+              onClick={() => onShapeChange(value)}
+              aria-pressed={shape === value}
+            >
+              <ShapePreview shape={value} />
+              <span className="shape-card__label">{label}</span>
+            </button>
+          ))}
+        </Box>
       </Box>
 
       <Box className="controls-grid">
