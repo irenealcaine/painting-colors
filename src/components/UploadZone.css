@@ -8,18 +8,29 @@
   border: 2px dashed var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
   text-align: center;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.upload-zone:hover {
+  border-color: var(--color-primary);
 }
 
 .upload-zone--dragging {
   border-color: var(--color-primary);
   background-color: var(--color-surface-2);
+  transform: scale(1.01);
 }
 
 .upload-title {
-  color: var(--color-text);
+  background-image: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  max-width: 560px;
 }
 
 .upload-subtitle {

@@ -3,6 +3,11 @@
 }
 
 body {
-  background-color: var(--color-bg);
   margin: 0;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(60% 40% at 50% 0%, rgba(124, 92, 255, 0.1), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background-color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
 }

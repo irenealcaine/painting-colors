@@ -6,6 +6,7 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 .controls-header {
@@ -34,6 +35,13 @@
 .control--shape .MuiToggleButton-root {
   flex: 1 1 auto;
   min-width: 0;
+  border-radius: 999px;
+}
+
+.control--shape .MuiToggleButton-root.Mui-selected {
+  background: var(--gradient-accent);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .control-label {

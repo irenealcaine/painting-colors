@@ -9,12 +9,12 @@ import { useImageProcessing } from "./hooks/useImageProcessing.js"
 import { downloadPNG } from "./utils/grid.js"
 import "./App.css"
 
-function App() {
+function App({ mode, onToggleTheme }) {
   const { image, shape, columns, colors, result, loadImage, reset, setShape, setColumns, setColors } = useImageProcessing()
 
   return (
     <Box className="app">
-      <Navbar />
+      <Navbar mode={mode} onToggleTheme={onToggleTheme} />
       <Container component="main" maxWidth="lg" className="app-main">
         {!image ? (
           <UploadZone onImage={loadImage} />

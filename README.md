@@ -12,7 +12,8 @@ Upload an image and turn it into a printable paint-by-numbers sheet. The app spl
 - Live preview of the generated sheet.
 - Color legend (number + swatch).
 - Download a blank template (cells + numbers) with a white margin and its color legend as a PNG.
-- Dark mode, responsive layout, and installable as a PWA.
+- Colorful, playful design with a light/dark mode toggle.
+- Responsive layout and installable as a PWA.
 
 ## Tech stack
 
@@ -20,6 +21,7 @@ Upload an image and turn it into a printable paint-by-numbers sheet. The app spl
 - Vite 8
 - JavaScript (ES6+)
 - Material UI (MUI)
+- react-icons
 - Canvas API for image processing
 - pnpm
 
