@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useState } from "react"
-import { computeRows, computeCellColors } from "../utils/grid.js"
+import { buildTiles } from "../utils/tiles.js"
+import { averageTileColors } from "../utils/grid.js"
 import { kMeans, sortPaletteByLuminance } from "../utils/colorQuantization.js"
 
 const DEFAULT_COLUMNS = 24
 const DEFAULT_COLORS = 8
+const PROCESS_DEBOUNCE = 120
 
 export function useImageProcessing() {
   const [image, setImage] = useState(null)
+  const [shape, setShape] = useState("square")
   const [columns, setColumns] = useState(DEFAULT_COLUMNS)
   const [colors, setColors] = useState(DEFAULT_COLORS)
+  const [base, setBase] = useState(null)
   const [result, setResult] = useState(null)
 
   const loadImage = useCallback((file) => {
@@ -30,24 +34,53 @@ export function useImageProcessing() {
       if (previous) URL.revokeObjectURL(previous.url)
       return null
     })
+    setBase(null)
     setResult(null)
   }, [])
 
   useEffect(() => {
-    if (!image) return
+    if (!image) {
+      setBase(null)
+      return
+    }
 
-    const rows = computeRows(image.width, image.height, columns)
-    const cellColors = computeCellColors(image.element, columns, rows)
-    const { centroids, assignments } = kMeans(cellColors, colors)
+    const timer = setTimeout(() => {
+      const scale = image.width / columns
+      const tiles = buildTiles(shape, scale, image.width, image.height)
+      const cellColors = averageTileColors(tiles, image.element, image.width)
+
+      setBase({
+        shape,
+        tiles,
+        cellColors,
+        scale,
+        imageWidth: image.width,
+        imageHeight: image.height,
+      })
+    }, PROCESS_DEBOUNCE)
+
+    return () => clearTimeout(timer)
+  }, [image, shape, columns])
+
+  useEffect(() => {
+    if (!base) {
+      setResult(null)
+      return
+    }
+
+    const { centroids, assignments } = kMeans(base.cellColors, colors)
     const sorted = sortPaletteByLuminance(centroids, assignments)
 
     setResult({
-      cols: columns,
-      rows,
+      shape: base.shape,
+      tiles: base.tiles,
+      scale: base.scale,
+      imageWidth: base.imageWidth,
+      imageHeight: base.imageHeight,
       palette: sorted.palette,
       assignments: sorted.assignments,
     })
-  }, [image, columns, colors])
+  }, [base, colors])
 
-  return { image, columns, colors, result, loadImage, reset, setColumns, setColors }
+  return { image, shape, columns, colors, result, loadImage, reset, setShape, setColumns, setColors }
 }

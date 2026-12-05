@@ -27,6 +27,15 @@
   gap: var(--spacing-xs);
 }
 
+.control--shape .MuiToggleButtonGroup-root {
+  flex-wrap: wrap;
+}
+
+.control--shape .MuiToggleButton-root {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .control-label {
   color: var(--color-text-muted);
 }

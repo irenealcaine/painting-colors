@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { renderGrid } from "../utils/grid.js"
+import { renderSheet } from "../utils/grid.js"
 import "./ImageCanvas.css"
 
 function ImageCanvas({ result }) {
@@ -7,7 +7,7 @@ function ImageCanvas({ result }) {
 
   useEffect(() => {
     if (result && canvasRef.current) {
-      renderGrid(canvasRef.current, result)
+      renderSheet(canvasRef.current, result)
     }
   }, [result])
 

@@ -10,7 +10,7 @@ import { downloadPNG } from "./utils/grid.js"
 import "./App.css"
 
 function App() {
-  const { image, columns, colors, result, loadImage, reset, setColumns, setColors } = useImageProcessing()
+  const { image, shape, columns, colors, result, loadImage, reset, setShape, setColumns, setColors } = useImageProcessing()
 
   return (
     <Box className="app">
@@ -21,8 +21,10 @@ function App() {
         ) : (
           <>
             <Controls
+              shape={shape}
               columns={columns}
               colors={colors}
+              onShapeChange={setShape}
               onColumnsChange={setColumns}
               onColorsChange={setColors}
               onChangeImage={reset}

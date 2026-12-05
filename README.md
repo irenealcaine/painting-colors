@@ -1,16 +1,17 @@
 # Painting Colors
 
-Upload an image and turn it into a printable paint-by-numbers sheet. The app splits the image into a grid of cells, reduces it to a limited palette of colors, and labels each cell with a number. A legend maps each number to its color so you can paint it by hand.
+Upload an image and turn it into a printable paint-by-numbers sheet. The app splits the image into cells (squares, hexagons, or diamonds), reduces it to a limited palette of colors, and labels each cell with a number. A legend maps each number to its color so you can paint it by hand.
 
 ## Features
 
 - Drag & drop or file-picker image upload.
-- Adjustable grid density (number of columns).
+- Multiple cell shapes: squares, hexagons, and diamonds.
+- Adjustable cell density.
 - Adjustable number of colors in the palette.
 - Automatic color quantization with k-means.
 - Live preview of the generated sheet.
 - Color legend (number + swatch).
-- Download a blank template (grid + numbers) with its color legend as a PNG.
+- Download a blank template (cells + numbers) with a white margin and its color legend as a PNG.
 - Dark mode, responsive layout, and installable as a PWA.
 
 ## Tech stack
@@ -40,12 +41,12 @@ pnpm icons      # regenerate the placeholder PWA icons
 ## How it works
 
 1. The uploaded image is drawn onto an offscreen canvas and downscaled to a working resolution.
-2. The image is divided into a grid: one cell per column, with rows derived from the aspect ratio to keep cells square.
-3. The average color of each cell is computed.
+2. The image is split into cells following the selected shape (square, hexagon, or diamond tiling).
+3. The average color of each cell is computed by sampling the pixels inside its polygon.
 4. k-means clustering reduces all cell colors to the selected number of colors (the palette).
 5. The palette is sorted by luminance and each cell is assigned a number.
-6. The result is rendered to a canvas with cells, grid lines, and numbers (using a contrasting text color for readability).
-7. The same result is used to render the blank template (white cells, grid lines, and numbers only) together with a color legend below, which is what gets downloaded for painting by hand.
+6. The result is rendered to a canvas with cells, borders, and numbers (using a contrasting text color for readability).
+7. The same result is used to render the blank template (white cells, borders, and numbers only) together with a color legend below, which is what gets downloaded for painting by hand.
 
 ## Project structure
 
@@ -53,7 +54,7 @@ pnpm icons      # regenerate the placeholder PWA icons
 src/
 ├── components/         # UI components (one per file, with a matching CSS file)
 ├── hooks/              # useImageProcessing
-├── utils/              # colorQuantization (k-means) and grid (rendering)
+├── utils/              # tiles (tessellation), colorQuantization (k-means), grid (rendering)
 ├── styles/             # variables.css (design tokens)
 ├── App.jsx
 ├── main.jsx

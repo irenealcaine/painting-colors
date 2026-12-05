@@ -1,7 +1,11 @@
-import { Box, Button, Slider, Typography } from "@mui/material"
+import { Box, Button, Slider, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material"
 import "./Controls.css"
 
-function Controls({ columns, colors, onColumnsChange, onColorsChange, onChangeImage }) {
+function Controls({ shape, columns, colors, onShapeChange, onColumnsChange, onColorsChange, onChangeImage }) {
+  const handleShape = (_, value) => {
+    if (value) onShapeChange(value)
+  }
+
   return (
     <Box component="section" className="controls">
       <Box className="controls-header">
@@ -13,10 +17,21 @@ function Controls({ columns, colors, onColumnsChange, onColorsChange, onChangeIm
         </Button>
       </Box>
 
+      <Box className="control control--shape">
+        <Typography variant="body2" className="control-label">
+          Forma de las celdas
+        </Typography>
+        <ToggleButtonGroup value={shape} exclusive size="small" fullWidth onChange={handleShape} aria-label="Forma de las celdas">
+          <ToggleButton value="square">Cuadrícula</ToggleButton>
+          <ToggleButton value="hexagon">Hexágonos</ToggleButton>
+          <ToggleButton value="diamond">Rombos</ToggleButton>
+        </ToggleButtonGroup>
+      </Box>
+
       <Box className="controls-grid">
         <Box className="control">
           <Typography variant="body2" className="control-label">
-            Densidad de cuadrícula · {columns} columnas
+            Densidad · {columns}
           </Typography>
           <Slider
             value={columns}
