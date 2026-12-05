@@ -11,8 +11,9 @@ Upload an image and turn it into a printable paint-by-numbers sheet. The app spl
 - Automatic color quantization with k-means.
 - Live preview of the generated sheet.
 - Color legend (number + swatch).
-- Download a blank template (cells + numbers) with a white margin and its color legend as a PNG.
-- Colorful, playful design with a light/dark mode toggle.
+- Download a blank template (cells + numbers) with a white margin and a centered, half-width color legend as a PNG.
+- Colorful, playful design with a light/dark mode toggle (persisted in localStorage).
+- Keyboard-accessible upload zone, visible focus states, and a skip-to-content link.
 - Responsive layout and installable as a PWA.
 
 ## Tech stack
@@ -48,19 +49,28 @@ pnpm icons      # regenerate the placeholder PWA icons
 4. k-means clustering reduces all cell colors to the selected number of colors (the palette).
 5. The palette is sorted by luminance and each cell is assigned a number.
 6. The result is rendered to a canvas with cells, borders, and numbers (using a contrasting text color for readability).
-7. The same result is used to render the blank template (white cells, borders, and numbers only) together with a color legend below, which is what gets downloaded for painting by hand.
+7. The same result is used to render the blank template (white cells, borders, and numbers only) together with a centered, half-width color legend below, which is what gets downloaded for painting by hand.
+
+## Accessibility
+
+- Keyboard-accessible image upload (the dropzone is a button reachable with Tab and activated with Enter or Space).
+- Alternative text on the generated preview canvas.
+- Visible focus indicators on interactive elements.
+- Skip-to-content link.
+- Semantic landmarks (`header`, `main`, `footer`) and a single `h1`.
+- `prefers-reduced-motion` support.
 
 ## Project structure
 
 ```text
 src/
-├── components/         # UI components (one per file, with a matching CSS file)
-├── hooks/              # useImageProcessing
+├── components/         # Navbar, ThemeToggle, UploadZone, Controls, ShapePreview, ImageCanvas, Legend, Footer
+├── hooks/              # useImageProcessing, useThemeMode
 ├── utils/              # tiles (tessellation), colorQuantization (k-means), grid (rendering)
-├── styles/             # variables.css (design tokens)
+├── styles/             # variables.css (design tokens for light and dark)
 ├── App.jsx
 ├── main.jsx
-└── theme.js
+└── theme.js            # createAppTheme(mode) for light and dark
 ```
 
 ## Contact
